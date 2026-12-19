@@ -1,6 +1,8 @@
 export const experience = [{
   type: 'Engineering',
   date: '2013–2017 & 2026',
+  id: 'web',
+  label: 'Web development',
   title: 'Web app development & web design',
   company: 'itdprose / Moses VP',
   location: '',
@@ -10,6 +12,8 @@ export const experience = [{
 }, {
   type: 'Engineering',
   date: '2022–2026',
+  id: 'studio',
+  label: 'Virtual production',
   title: 'Unreal Engine virtual production',
   company: 'IRIB / VCast / RASTAR',
   location: '',
@@ -19,6 +23,8 @@ export const experience = [{
 }, {
   type: 'Art & media',
   date: '2024–2026',
+  id: 'ai',
+  label: 'AI art & video',
   title: 'AI image, video & content creation',
   company: 'Moses VP / Freelance',
   location: '',
@@ -28,6 +34,8 @@ export const experience = [{
 }, {
   type: 'Writing & support',
   date: '2017–2018 & 2026',
+  id: 'writing',
+  label: 'Writing & support',
   title: 'Technical writing & technical support',
   company: 'Coiniran / Moses VP',
   location: 'Remote / On-site',
@@ -37,7 +45,9 @@ export const experience = [{
 }, {
   type: 'Art & media',
   date: '2022–2023',
-  title: 'Unreal Engine 3D artist',
+  id: 'world',
+  label: 'Game Dev/Interactive',
+  title: 'Game Dev/Interactive',
   company: 'VCast',
   location: '',
   description: 'Environment design, texturing, custom materials, lighting, and rendering for Unreal Engine short cinematics and television series.',
@@ -46,6 +56,8 @@ export const experience = [{
 }, {
   type: 'Art & media',
   date: '2020–2022 & 2024–2025',
+  id: 'render',
+  label: '3D rendering & AI',
   title: '3D render artist & AI artist',
   company: 'Freelance / Personal',
   location: '',
@@ -55,6 +67,8 @@ export const experience = [{
 }, {
   type: 'Art & media',
   date: '2018–2022',
+  id: 'sound',
+  label: 'Sound design & music',
   title: 'Music producer & sound designer',
   company: 'Iran Novin',
   location: '',
@@ -64,29 +78,12 @@ export const experience = [{
 }, {
   type: 'Art & media',
   date: '2014–2022',
+  id: 'music',
+  label: 'Electronic music',
   title: 'Electronic music producer',
   company: 'RmaN / Personal',
   location: '',
   description: 'Producing and releasing original electronic music as RmaN, including ending music for BBC Persian’s Click Nowruz 1400 year-end special.',
   details: '',
   tags: ['Electronic music', 'Ableton', 'Cubase']
-}];
-export const disciplines = [{
-  number: '01',
-  title: 'Build the system.',
-  text: 'From interfaces and internal tools to the infrastructure underneath.',
-  tools: 'JavaScript · Python · PHP · Node.js · SQL · Linux · Git',
-  icon: 'code'
-}, {
-  number: '02',
-  title: 'Create the world.',
-  text: 'Real-time environments, virtual production, and experimental imagery.',
-  tools: 'Unreal Engine · Unity · Blender · Cinema 4D · VR / AR / MR',
-  icon: 'world'
-}, {
-  number: '03',
-  title: 'Shape the experience.',
-  text: 'Sound, generative media, and the human side of technology.',
-  tools: 'Ableton · Cubase · ComfyUI · Technical writing · Tech support',
-  icon: 'sound'
 }];

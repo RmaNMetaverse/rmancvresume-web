@@ -1,64 +1,67 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { gameLinks, popularTracks, pressFeatures, soundCloudProfile } from './featuredWork.js';
+import { socialProfiles } from './brand';
 
-function WorkLinks({ links, print }) {
-  return <ul className="work-links">
-    {links.map(({ title, url }) => <li key={url}>
-      <a href={url} target={print ? undefined : '_blank'} rel={print ? undefined : 'noreferrer'}>
-        <span>{title}</span>
-        {!print && <ArrowUpRight size={15} aria-hidden="true" />}
-      </a>
-    </li>)}
-  </ul>;
-}
+const clipUrl = 'https://www.youtube.com/watch?v=qZ1DJrCKV3g';
+const imdbUrl = socialProfiles.find(profile => profile.icon === 'imdb').url;
 
-function SoundCloudTracks() {
-  const [selectedTrack, setSelectedTrack] = useState(null);
-  return <div className="soundcloud-tracks">
-    <div className="soundcloud-heading">
-      <h3>Popular tracks on SoundCloud</h3>
-      <a href={soundCloudProfile} target="_blank" rel="noreferrer">
-        Full profile <ArrowUpRight size={14} aria-hidden="true" />
-      </a>
-    </div>
-    <div className="soundcloud-options" role="group" aria-label="Choose a track to load">
-      {popularTracks.map(track => <button
-        key={track.id}
-        type="button"
-        aria-pressed={selectedTrack === track}
-        onClick={() => setSelectedTrack(track)}
-      >
-        {track.title}
-      </button>)}
-    </div>
-    {selectedTrack && <iframe
-      title={`SoundCloud player for ${selectedTrack.title}`}
-      src={`https://w.soundcloud.com/player/?url=${encodeURIComponent(`https://api.soundcloud.com/tracks/${selectedTrack.id}`)}&visual=false&auto_play=false&show_comments=false&show_reposts=false&show_teaser=false&hide_related=true`}
-      width="100%"
-      height="110"
-    />}
-  </div>;
-}
+const pressFeatures = [
+  {
+    title: 'OSC-controlled foliage growth in UE5',
+    url: 'https://80.lv/articles/awesome-interactive-osc-controlled-foliage-growth-effect-made-with-ue5',
+  },
+  {
+    title: 'Connecting a physical keyboard to its UE5 counterpart',
+    url: 'https://80.lv/articles/connect-your-keyboard-to-virtual-one-with-this-unreal-engine-5-project',
+  },
+  {
+    title: 'Controlling Unreal Engine lighting with a physical switch',
+    url: 'https://80.lv/articles/controlling-lighting-in-unreal-engine-with-a-real-life-light-switch',
+  },
+  {
+    title: 'Controlling UE5 cloners with a Galaxy Buds case',
+    url: 'https://80.lv/articles/controlling-unreal-engine-5-cloners-with-galaxy-buds-case',
+  },
+];
 
 export default function FeaturedWork({ print = false }) {
   const headingId = print ? 'paper-work-heading' : 'featured-work-heading';
+
   return <section
     id={print ? undefined : 'work'}
     className={print ? 'paper-work' : 'featured-work wrap'}
     aria-labelledby={headingId}
   >
     <h2 id={headingId}>Featured work</h2>
-    <div className="work-columns">
+    <div className="feature-columns">
       <div>
         <h3>Featured in 80 Level</h3>
-        <WorkLinks links={pressFeatures} print={print} />
+        <ul className="work-links">
+          {pressFeatures.map(({ title, url }) => <li key={url}>
+            <a href={url} target={print ? undefined : '_blank'} rel={print ? undefined : 'noreferrer'}>
+              <span>{title}</span>
+              {!print && <ArrowUpRight size={15} aria-hidden="true" />}
+            </a>
+          </li>)}
+        </ul>
       </div>
       <div>
-        <h3>Game development</h3>
-        <WorkLinks links={gameLinks} print={print} />
+        <h3>Credits</h3>
+        <ul className="work-links">
+          <li>
+            <a href={clipUrl} target={print ? undefined : '_blank'} rel={print ? undefined : 'noreferrer'}>
+              <span>Original music for BBC Persian’s Click Nowruz special</span>
+              {!print && <ArrowUpRight size={15} aria-hidden="true" />}
+            </a>
+          </li>
+          <li>
+            <a href={imdbUrl} target={print ? undefined : '_blank'} rel={print ? undefined : 'noreferrer'}>
+              <span>IMDb · Virtual Production Technician / Technical Artist</span>
+              {!print && <ArrowUpRight size={15} aria-hidden="true" />}
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
-    {!print && <SoundCloudTracks />}
   </section>;
 }
