@@ -1029,3 +1029,113 @@ h2{
   .paper-footer-brand img { width: 3.5mm; height: 3.5mm; filter: brightness(0); }
   .paper-contact a { white-space: nowrap; }
 }
+
+.work-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+}
+.work-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.featured-work {
+  border-top: 1px solid var(--line);
+  padding: 42px 0 64px;
+}
+.featured-work h2 {
+  font-size: clamp(30px, 5vw, 52px);
+  letter-spacing: -.04em;
+  margin-bottom: 24px;
+}
+.featured-work .work-columns {
+  gap: 16px 32px;
+}
+.featured-work h3 {
+  color: var(--lime);
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.featured-work .work-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  padding: 8px 0;
+}
+.featured-work .work-links a:hover,
+.soundcloud-heading a:hover {
+  color: var(--lime);
+}
+.featured-work svg {
+  flex-shrink: 0;
+}
+.soundcloud-tracks {
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+}
+.soundcloud-heading,
+.soundcloud-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.soundcloud-heading {
+  justify-content: space-between;
+  align-items: baseline;
+}
+.soundcloud-heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.soundcloud-options button {
+  min-height: 44px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid #555c4b;
+  border-radius: 4px;
+}
+.soundcloud-options button:hover,
+.soundcloud-options button[aria-pressed="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.soundcloud-tracks iframe {
+  display: block;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 4px;
+}
+@media (max-width: 650px) {
+  .featured-work .work-columns { grid-template-columns: 1fr; }
+}
+@media print {
+  .paper:nth-child(2) .paper-header { padding-block: 3mm; }
+  .paper:nth-child(2) .paper-contact { gap: 1.5mm 4mm; padding-block: 2mm; }
+  .paper:nth-child(2) > h2 { margin: 4mm 0 2.5mm; }
+  .paper:nth-child(2) .paper-job { margin-bottom: 2mm; }
+  .paper:nth-child(2) .paper-job p { line-height: 1.4; }
+  .paper:nth-child(2) .paper-company { margin: .5mm 0; }
+  .paper:nth-child(2) .paper-skills { margin-top: 3mm; }
+  .paper:nth-child(2) .paper-skills h2 { margin: 1.5mm 0 1mm; padding-bottom: 0; }
+  .paper:nth-child(2) .paper-skills p { margin-bottom: 1mm; }
+  .paper-work { break-inside: avoid; }
+  .paper-work h2 { margin: 2mm 0 1.5mm; padding-bottom: 1mm; }
+  .paper-work h3 { font-size: 8pt; font-weight: 700; }
+  .paper-work .work-columns { gap: 5mm; }
+  .paper-work .work-links {
+    font-size: 8pt;
+    line-height: 1.4;
+  }
+  .paper-work a { text-decoration: underline; }
+}
